@@ -1,46 +1,38 @@
+<?php
+require_once 'db.php';
+
+// Ambil data mahasiswa dari tabel 'mahasiswa'
+$stmt = $pdo->query("SELECT nim, nama, jurusan, angkatan FROM mahasiswa ORDER BY nama");
+$mahasiswa = $stmt->fetchAll();
+?>
 <!doctype html>
 <html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Data Mahasiswa KSI2025</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+<!-- ... header seperti sebelumnya ... -->
 <body>
-    <div class="container mt-5">
-        <h1 class="mb-4">Daftar Mahasiswa KSI2025</h1>
+  <!-- navbar ... -->
+  <main class="container my-5">
+    <h2>Data Mahasiswa</h2>
+    <p class="text-muted">Menampilkan data mahasiswa menggunakan PHP native + Bootstrap.</p>
 
-        <?php
-        $mahasiswa = [
-            ['nim' => '2025001', 'nama' => 'Budi Santoso', 'jurusan' => 'Teknik Informatika'],
-            ['nim' => '2025002', 'nama' => 'Citra Dewi', 'jurusan' => 'Sistem Informasi'],
-            ['nim' => '2025003', 'nama' => 'Ahmad Fauzi', 'jurusan' => 'Manajemen Bisnis'],
-        ];
-        ?>
-
-        <table class="table table-striped table-bordered">
-            <thead class="table-primary">
-                <tr>
-                    <th scope="col">No.</th>
-                    <th scope="col">NIM</th>
-                    <th scope="col">Nama</th>
-                    <th scope="col">Jurusan</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php $no = 1; ?>
-                <?php foreach ($mahasiswa as $mhs): ?>
-                <tr>
-                    <th scope="row"><?= $no++; ?></th>
-                    <td><?= htmlspecialchars($mhs['nim']); ?></td>
-                    <td><?= htmlspecialchars($mhs['nama']); ?></td>
-                    <td><?= htmlspecialchars($mhs['jurusan']); ?></td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
+    <div class="card">
+      <div class="card-body">
+        <table class="table table-striped">
+          <thead> ... </thead>
+          <tbody>
+            <?php foreach($mahasiswa as $i => $m): ?>
+            <tr>
+              <td><?= $i+1 ?></td>
+              <td><?= htmlspecialchars($m['nim']) ?></td>
+              <td><?= htmlspecialchars($m['nama']) ?></td>
+              <td><?= htmlspecialchars($m['jurusan']) ?></td>
+              <td><?= htmlspecialchars($m['angkatan']) ?></td>
+            </tr>
+            <?php endforeach; ?>
+          </tbody>
         </table>
+      </div>
     </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </main>
+  <!-- footer ... -->
 </body>
 </html>
